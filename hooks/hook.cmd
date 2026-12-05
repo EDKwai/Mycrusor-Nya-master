@@ -1,6 +1,5 @@
 @echo off
 setlocal
-set "NODE_BIN=%NEKO_NODE%"
-if not defined NODE_BIN set "NODE_BIN=C:\Program Files\nodejs\node.exe"
-if not exist "%NODE_BIN%" set "NODE_BIN=node"
-"%NODE_BIN%" "%~dp0hook.js" %*
+set "PSBIN=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if not exist "%PSBIN%" set "PSBIN=powershell.exe"
+"%PSBIN%" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0hook.ps1" %*

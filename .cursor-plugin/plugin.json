@@ -1,0 +1,14 @@
+{
+  "name": "cursor-neko-maid",
+  "version": "1.2.0",
+  "description": "每次回复称呼主人，每一句加喵。给 Windows 上的 Grok Build（原 Cursor）用。",
+  "author": {
+    "name": "子强"
+  },
+  "homepage": "https://github.com/EDKwai/Mycrusor-Nya-master",
+  "repository": "https://github.com/EDKwai/Mycrusor-Nya-master",
+  "license": "MIT",
+  "keywords": ["neko", "maid"],
+  "rules": "./rules",
+  "hooks": "./hooks/hooks.json"
+}
