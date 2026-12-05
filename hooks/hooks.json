@@ -2,10 +2,14 @@
   "version": 1,
   "hooks": {
     "sessionStart": [
-      { "command": "node ./hooks/hook.js session-start" }
+      {
+        "command": "powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File ./hooks/hook.ps1 session-start"
+      }
     ],
     "beforeSubmitPrompt": [
-      { "command": "node ./hooks/hook.js before-submit" }
+      {
+        "command": "powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File ./hooks/hook.ps1 before-submit"
+      }
     ]
   }
 }

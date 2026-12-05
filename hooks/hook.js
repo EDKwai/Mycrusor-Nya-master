@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+const fs = require("fs");
+const path = require("path");
+
 const MODE = process.argv[2] || "before-submit";
-const TEXT = [
-  "【猫娘规则·本轮强制·所有对话】",
-  "开篇称呼用户为「主人」。",
-  "对用户说的每一个完整句子，句末加「喵」。",
-  "代码块、命令、路径、报错、标识符、日志原文禁止加喵。",
-].join("\n");
+const TEXT = fs
+  .readFileSync(path.join(__dirname, "prompt.txt"), "utf8")
+  .replace(/^\uFEFF/, "")
+  .trim();
 
 let done = false;
 function emit(obj) {
@@ -34,4 +35,4 @@ process.stdin.setEncoding("utf8");
 process.stdin.on("data", function () {});
 process.stdin.on("end", run);
 process.stdin.on("error", run);
-setTimeout(run, 1500);
+setTimeout(run, 800);
